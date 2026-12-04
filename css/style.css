@@ -404,10 +404,27 @@ button{font:inherit;cursor:pointer}
 .prazos__title{font-family:var(--serif);font-weight:600;font-size:clamp(1.7rem,3.4vw,2.4rem);text-align:center;color:#fbf4ea;margin:0 0 28px}
 .prazos__title em{color:var(--gold-2)}
 .pills--pkg .pill b{font-weight:700}
+.pills--pkg .pill s{opacity:.6;font-size:.9em;margin-right:2px}
 @media (max-width:640px){
   .pacotes{grid-template-columns:minmax(0,1fr);gap:28px}
   .pacote.is-featured{order:-1}
+  .pacote.is-promo{order:-2}
 }
+
+/* ---------- Promoção (carimbo + preço riscado) ---------- */
+.pacote.is-promo{border:2px solid var(--red);background:linear-gradient(160deg,rgba(179,34,42,.24),rgba(255,255,255,.05));box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.pacote__selo{position:absolute;top:-24px;right:-20px;z-index:2;width:112px;height:112px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:var(--red);color:#fff;border:2px dashed rgba(255,255,255,.8);box-shadow:0 0 0 4px var(--red),0 10px 24px rgba(0,0,0,.35);line-height:1.1;padding:10px;transform:rotate(12deg);animation:selo-pulse 2.6s ease-in-out infinite}
+.pacote__selo small{font-size:.56rem;letter-spacing:.08em;text-transform:uppercase;opacity:.92;margin-bottom:4px}
+.pacote__selo b{font-family:var(--serif);font-size:1rem;font-weight:700}
+@keyframes selo-pulse{0%,100%{transform:rotate(12deg) scale(1)}50%{transform:rotate(12deg) scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.pacote__selo{animation:none}}
+.pacote__de{margin:10px 0 0;color:#cbbfae;font-size:1rem}
+.pacote__de s{position:relative;display:inline-block;text-decoration:none;font-family:var(--serif);font-size:1.5rem;color:#d9cdbb}
+.pacote__de s::after{content:"";position:absolute;left:-8%;right:-8%;top:50%;height:3px;background:var(--red);transform:rotate(-12deg);border-radius:2px}
+.pacote__price--promo{margin-top:0;font-size:3.1rem;color:#fff}
+.pacote__por{font-size:1rem;font-weight:500;color:var(--gold-2);vertical-align:middle}
+.pacote__promo{margin:8px auto 10px;max-width:250px;color:#f3e3c6;font-size:.9rem;line-height:1.4}
+@media (max-width:640px){.pacote__selo{right:-6px;width:100px;height:100px}}
 
 /* ---------- Local / mapa ---------- */
 .local{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:center}

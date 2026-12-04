@@ -32,7 +32,8 @@ window.SITE_CONFIG = {
 
   // Pacotes do Ensaio de Natal (preço em reais, só o número)
   pacotes: [
-    { fotos: 10, preco: 450 },
+    // promo: preço novo com o antigo riscado. Para encerrar a promoção, apague o trecho promo: { ... }.
+    { fotos: 10, preco: 450, promo: { preco: 350, selo: "Condição exclusiva", texto: "Encerramento da temporada. Chama no WhatsApp que explicamos todos os detalhes." } },
     { fotos: 20, preco: 650, destaque: "Mais escolhido" }
   ],
 

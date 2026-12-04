@@ -108,18 +108,29 @@
 
   // Pacotes
   var pacotes = (C.pacotes || []).filter(function (p) { return p.preco && p.fotos; });
-  var menorPreco = pacotes.length ? Math.min.apply(null, pacotes.map(function (p) { return p.preco; })) : null;
+  // Preço que vale hoje: o da promoção, se houver
+  function precoAtual(p) { return p.promo && p.promo.preco ? p.promo.preco : p.preco; }
+  function temPromo(p) { return !!(p.promo && p.promo.preco && p.promo.preco < p.preco); }
+  var menorPreco = pacotes.length ? Math.min.apply(null, pacotes.map(precoAtual)) : null;
   function nomePacote(p) { return p.fotos + " fotos editadas"; }
+  function precoTexto(p) { return temPromo(p) ? money(precoAtual(p)) + " na condição exclusiva" : money(p.preco); }
   var pacEl = $("#pacotes");
   if (pacEl) {
     pacEl.innerHTML = pacotes.length ? pacotes.map(function (p) {
-      return '<article class="pacote' + (p.destaque ? " is-featured" : "") + '">' +
+      var promo = temPromo(p);
+      return '<article class="pacote' + (p.destaque ? " is-featured" : "") + (promo ? " is-promo" : "") + '">' +
         (p.destaque ? '<span class="pacote__tag">' + p.destaque + "</span>" : "") +
+        (promo ? '<span class="pacote__selo" aria-hidden="true"><small>Fim da<br>temporada</small><b>' + (p.promo.selo || "Condição exclusiva") + "</b></span>" : "") +
         '<p class="pacote__fotos"><b>' + p.fotos + "</b> fotos editadas</p>" +
-        '<p class="pacote__price">' + money(p.preco) + "</p>" +
+        (promo
+          ? '<p class="pacote__de">de <s>' + money(p.preco) + '</s></p><p class="pacote__price pacote__price--promo"><span class="pacote__por">por</span> ' + money(precoAtual(p)) + "</p>" +
+            (p.promo.texto ? '<p class="pacote__promo">' + p.promo.texto + "</p>" : "")
+          : '<p class="pacote__price">' + money(p.preco) + "</p>") +
         (E.parcelas ? '<p class="pacote__note">ou em até ' + E.parcelas + "x</p>" : "") +
         '<p class="pacote__note">' + (E.duracao ? E.duracao + " de ensaio (tempo médio)" : "Ensaio guiado") + "</p>" +
-        '<a href="' + waUrl(baseMsg + "\n\n📸 Pacote: " + p.fotos + " fotos editadas (" + money(p.preco) + ")") + '"' + (inApp ? "" : ' target="_blank" rel="noopener"') + ' class="btn ' + (p.destaque ? "btn--red" : "btn--gold") + ' btn--block js-pacote" data-fotos="' + p.fotos + '">Reservar este pacote</a>' +
+        '<a href="' + waUrl(promo
+          ? baseMsg + "\n\n🎁 Quero a condição exclusiva de encerramento da temporada: " + p.fotos + " fotos editadas por " + money(precoAtual(p)) + ". Pode me explicar os detalhes?"
+          : baseMsg + "\n\n📸 Pacote: " + p.fotos + " fotos editadas (" + money(p.preco) + ")") + '"' + (inApp ? "" : ' target="_blank" rel="noopener"') + ' class="btn ' + (p.destaque || promo ? "btn--red" : "btn--gold") + ' btn--block js-pacote" data-fotos="' + p.fotos + '">' + (promo ? "Quero essa condição" : "Reservar este pacote") + "</a>" +
         "</article>";
     }).join("") : '<p class="center"><a href="' + waUrl(baseMsg) + '" target="_blank" rel="noopener" class="btn btn--gold">Consultar valores no WhatsApp</a></p>';
   }
@@ -161,7 +172,7 @@
   var fp = $("#faq-preco");
   if (fp && pacotes.length) {
     fp.textContent = "É a foto que você vai olhar por 20 anos, em todos os Natais. São " + pacotes.length + " opções: " +
-      pacotes.map(function (p) { return p.fotos + " fotos por " + money(p.preco); }).join(" ou ") +
+      pacotes.map(function (p) { return p.fotos + " fotos " + (temPromo(p) ? "de " + money(p.preco) + " por " + money(precoAtual(p)) + " (condição exclusiva de encerramento da temporada)" : "por " + money(p.preco)); }).join(" ou ") +
       (E.parcelas ? ", com parcelamento em até " + E.parcelas + "x" : "") + "." +
       (E.sinal ? " Para reservar a data é só um sinal de " + money(E.sinal) + ", e o restante fica para o dia do ensaio." : "");
   }
@@ -226,8 +237,8 @@
     }
     var pkgEl = $("#pacote-escolha");
     pkgEl.innerHTML = pacotes.map(function (p) {
-      return '<button type="button" class="pill" role="radio" aria-checked="false" data-v="' + nomePacote(p) + " (" + money(p.preco) + ')" data-fotos="' + p.fotos + '">' +
-        "<b>" + p.fotos + " fotos</b> · " + money(p.preco) + "</button>";
+      return '<button type="button" class="pill" role="radio" aria-checked="false" data-v="' + nomePacote(p) + " (" + precoTexto(p) + ')" data-fotos="' + p.fotos + '">' +
+        "<b>" + p.fotos + " fotos</b> · " + (temPromo(p) ? "<s>" + money(p.preco) + "</s> " : "") + money(precoAtual(p)) + "</button>";
     }).join("") + '<button type="button" class="pill" role="radio" aria-checked="false" data-v="ainda estou em dúvida">Ainda estou em dúvida</button>';
 
     radio(datesEl, "data");

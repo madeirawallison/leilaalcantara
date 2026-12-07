@@ -101,7 +101,7 @@
           (E.parcelas ? '<p class="lote__date">ou em até ' + E.parcelas + "x</p>" : "")
         : "";
       return '<article class="lote ' + estado + ' reveal"><span class="lote__tag">' + tag + "</span>" +
-        "<h3>" + l.nome + '</h3><p class="lote__date">' + data + "</p>" + preco +
+        "<h4>" + l.nome + '</h4><p class="lote__date">' + data + "</p>" + preco +
         '<p class="lote__pitch">' + l.chamada + "</p></article>";
     }).join("");
   }
@@ -315,29 +315,51 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("load", onScroll);
   onScroll();
-  function closeMenu() { nav.classList.remove("is-open"); burger.classList.remove("is-open"); burger.setAttribute("aria-expanded", "false"); }
-  burger.addEventListener("click", function () {
-    var open = !nav.classList.contains("is-open");
+  function setMenu(open) {
     nav.classList.toggle("is-open", open); burger.classList.toggle("is-open", open);
     burger.setAttribute("aria-expanded", String(open));
-  });
+    burger.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+  }
+  function closeMenu() { setMenu(false); }
+  burger.addEventListener("click", function () { setMenu(!nav.classList.contains("is-open")); });
   $$("a", nav).forEach(function (a) { a.addEventListener("click", closeMenu); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && nav.classList.contains("is-open")) { closeMenu(); burger.focus(); }
+  });
 
   // ---------- Depoimentos ----------
   var reviews = $("#reviews");
   $$(".reviews__nav .round").forEach(function (b) {
     b.addEventListener("click", function () {
       var card = $(".review", reviews);
-      reviews.scrollBy({ left: Number(b.getAttribute("data-dir")) * (card.offsetWidth + 22), behavior: "smooth" });
+      var gap = parseFloat(getComputedStyle(reviews).columnGap) || 0;
+      reviews.scrollBy({ left: Number(b.getAttribute("data-dir")) * (card.offsetWidth + gap), behavior: "smooth" });
     });
   });
 
   // ---------- Lightbox ----------
   var figs = $$("#gallery .g"), lb = $("#lightbox"), lbImg = $("img", lb), idx = 0;
   function show(i) { idx = (i + figs.length) % figs.length; lbImg.src = figs[idx].getAttribute("data-full"); lbImg.alt = $("img", figs[idx]).alt; }
-  function openLb(i) { show(i); lb.hidden = false; document.body.style.overflow = "hidden"; }
-  function closeLb() { lb.hidden = true; document.body.style.overflow = ""; }
-  figs.forEach(function (f, i) { f.addEventListener("click", function () { openLb(i); }); });
+  var lbVolta = null;
+  function openLb(i) { lbVolta = document.activeElement; show(i); lb.hidden = false; document.body.style.overflow = "hidden"; $(".lightbox__close", lb).focus(); }
+  function closeLb() { lb.hidden = true; document.body.style.overflow = ""; if (lbVolta && lbVolta.focus) lbVolta.focus(); }
+  // Fotos da galeria funcionam como botões (clique, Enter ou espaço)
+  figs.forEach(function (f, i) {
+    f.setAttribute("tabindex", "0");
+    f.setAttribute("role", "button");
+    f.setAttribute("aria-label", "Ampliar foto: " + $("img", f).alt);
+    f.addEventListener("click", function () { openLb(i); });
+    f.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(i); }
+    });
+  });
+  // Mantém o foco dentro da foto ampliada enquanto ela está aberta
+  lb.addEventListener("keydown", function (e) {
+    if (e.key !== "Tab") return;
+    var foc = $$("button, a", lb), first = foc[0], last = foc[foc.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
   $(".lightbox__close", lb).addEventListener("click", closeLb);
   $(".lightbox__prev", lb).addEventListener("click", function () { show(idx - 1); });
   $(".lightbox__next", lb).addEventListener("click", function () { show(idx + 1); });

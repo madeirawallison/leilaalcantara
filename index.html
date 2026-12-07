@@ -41,11 +41,12 @@
 </script>
 </head>
 <body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1809260193669437&ev=PageView&noscript=1"></noscript>
 
 <!-- Barra de urgência (preenchida pelo JS conforme o prazo atual) -->
 <div class="topbar" id="topbar">
-  <span class="topbar__dot"></span>
+  <span class="topbar__dot" aria-hidden="true"></span>
   <span id="topbar-text">Ensaio de Natal 2026 · agenda aberta</span>
   <a href="#" class="topbar__link js-wa" data-origem="topbar">Reservar minha data com R$ 100 →</a>
 </div>
@@ -70,7 +71,7 @@
   </div>
 </header>
 
-<main>
+<main id="conteudo" tabindex="-1">
 
 <!-- ================= HERO ================= -->
 <section class="hero" id="inicio">
@@ -96,12 +97,12 @@
 </section>
 
 <!-- ================= BENEFÍCIOS ================= -->
-<section class="perks">
+<section class="perks" aria-label="Diferenciais do ensaio">
   <div class="container perks__grid">
-    <div class="perk"><span class="perk__ico">✨</span><div><strong>Cenário exclusivo</strong><small>Arco iluminado, árvores de Natal e lua de luz</small></div></div>
-    <div class="perk"><span class="perk__ico">📸</span><div><strong>Eu guio cada pose</strong><small>Você só precisa estar com quem ama</small></div></div>
-    <div class="perk"><span class="perk__ico">👗</span><div><strong>Consultoria de look</strong><small>Me manda o que tem no armário</small></div></div>
-    <div class="perk"><span class="perk__ico">🎁</span><div><strong>Entrega antes do Natal</strong><small>Fotos editadas a tempo da ceia</small></div></div>
+    <div class="perk"><span class="perk__ico" aria-hidden="true">✨</span><div><strong>Cenário exclusivo</strong><small>Arco iluminado, árvores de Natal e lua de luz</small></div></div>
+    <div class="perk"><span class="perk__ico" aria-hidden="true">📸</span><div><strong>Eu guio cada pose</strong><small>Você só precisa estar com quem ama</small></div></div>
+    <div class="perk"><span class="perk__ico" aria-hidden="true">👗</span><div><strong>Consultoria de look</strong><small>Me manda o que tem no armário</small></div></div>
+    <div class="perk"><span class="perk__ico" aria-hidden="true">🎁</span><div><strong>Entrega antes do Natal</strong><small>Fotos editadas a tempo da ceia</small></div></div>
   </div>
 </section>
 
@@ -154,7 +155,7 @@
 
     <div class="prazos">
       <h3 class="prazos__title">Agende a tempo de receber <em>antes do Natal</em></h3>
-    <div class="countdown" id="countdown" aria-live="polite">
+      <div class="countdown" id="countdown">
       <p class="countdown__label" id="countdown-label">Para receber antes do Natal, agende em até</p>
       <div class="countdown__grid">
         <div><b id="cd-d">00</b><span>dias</span></div>
@@ -165,7 +166,7 @@
       <p class="countdown__note">⚠️ As vagas são limitadas e o horário só fica reservado com o sinal.</p>
     </div>
 
-    <div class="lotes" id="lotes"><!-- gerado pelo JS --></div>
+      <div class="lotes" id="lotes"><!-- gerado pelo JS --></div>
     </div>
 
     <div class="center mt">
@@ -199,7 +200,7 @@
       <p class="lead">Mensagens reais que as famílias me mandam depois de receber as fotos.</p>
     </div>
 
-    <div class="reviews" id="reviews">
+    <div class="reviews" id="reviews" tabindex="0" role="region" aria-label="Depoimentos de clientes">
       <article class="review">
         <p class="review__hook">Quando até o marido comenta a foto, você sabe que acertou.</p>
         <div class="chat">
@@ -270,19 +271,19 @@
 
       <fieldset>
         <legend><span class="num">3</span> Quem vai participar?</legend>
-        <div class="pills pills--multi" id="quem">
-          <button type="button" class="pill" data-v="Casal">💑 Casal</button>
-          <button type="button" class="pill" data-v="Família com crianças">👨‍👩‍👧 Família com crianças</button>
-          <button type="button" class="pill" data-v="Só as crianças">🧒 Só as crianças</button>
-          <button type="button" class="pill" data-v="Bebê">👶 Bebê</button>
-          <button type="button" class="pill" data-v="Gestante">🤰 Gestante</button>
-          <button type="button" class="pill" data-v="Avós">👵 Avós</button>
-          <button type="button" class="pill" data-v="Pet">🐶 Pet</button>
+        <div class="pills pills--multi" id="quem" role="group" aria-label="Quem vai participar">
+          <button type="button" class="pill" aria-pressed="false" data-v="Casal">💑 Casal</button>
+          <button type="button" class="pill" aria-pressed="false" data-v="Família com crianças">👨‍👩‍👧 Família com crianças</button>
+          <button type="button" class="pill" aria-pressed="false" data-v="Só as crianças">🧒 Só as crianças</button>
+          <button type="button" class="pill" aria-pressed="false" data-v="Bebê">👶 Bebê</button>
+          <button type="button" class="pill" aria-pressed="false" data-v="Gestante">🤰 Gestante</button>
+          <button type="button" class="pill" aria-pressed="false" data-v="Avós">👵 Avós</button>
+          <button type="button" class="pill" aria-pressed="false" data-v="Pet">🐶 Pet</button>
         </div>
         <div class="row">
-          <label class="field"><span>Quantas pessoas?</span>
-            <div class="stepper"><button type="button" data-step="-1" aria-label="Menos">−</button><input id="pessoas" type="number" value="3" min="1" max="20" inputmode="numeric"><button type="button" data-step="1" aria-label="Mais">+</button></div>
-          </label>
+          <div class="field"><label for="pessoas">Quantas pessoas?</label>
+            <div class="stepper"><button type="button" data-step="-1" aria-label="Uma pessoa a menos">−</button><input id="pessoas" type="number" value="3" min="1" max="20" inputmode="numeric"><button type="button" data-step="1" aria-label="Uma pessoa a mais">+</button></div>
+          </div>
           <label class="field"><span>Idade das crianças <small>(opcional)</small></span><input id="idades" type="text" placeholder="ex.: 2 e 6 anos" maxlength="60"></label>
         </div>
       </fieldset>
@@ -294,7 +295,7 @@
 
       <fieldset>
         <legend><span class="num">5</span> Seu nome</legend>
-        <label class="field"><input id="nome" type="text" placeholder="Como posso te chamar?" maxlength="60" autocomplete="given-name"></label>
+        <label class="field"><input id="nome" type="text" aria-label="Seu nome" placeholder="Como posso te chamar?" maxlength="60" autocomplete="given-name"></label>
       </fieldset>
 
       <div class="preview">
@@ -426,7 +427,7 @@
     <p class="final__sub" id="final-sub">Vagas limitadas. Garanta o seu horário antes que a agenda feche.</p>
     <div class="hero__ctas center">
       <a href="#" class="btn btn--gold btn--lg js-wa" data-origem="final-reservar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Reservar minha data com R$ 100</a>
-      <a href="#" class="btn btn--ghost btn--lg js-wa" data-origem="final"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp</a>
+      <a href="#agendar" class="btn btn--ghost btn--lg">Ver datas disponíveis</a>
     </div>
   </div>
 </section>
@@ -446,14 +447,14 @@
   </div>
   <div class="container footer__bottom">
     <span>© <span id="year">2026</span> Leila Alcântara Fotografia</span>
-    <a href="https://www.twestrategiadigital.com.br" target="_blank" rel="noopener">Site por TW Estratégia Digital</a>
+    <a href="https://www.instagram.com/twestrategiadigital/" target="_blank" rel="noopener">Layout e desenvolvimento por @twestrategiadigital</a>
   </div>
 </footer>
 
 <!-- WhatsApp flutuante -->
 <div class="fab">
   <div class="fab__bubble" id="fab-bubble" hidden>
-    <button class="fab__close" id="fab-close" aria-label="Fechar">×</button>
+    <button class="fab__close" id="fab-close" aria-label="Fechar mensagem">×</button>
     <img src="img/leila/leila-avatar.jpg" alt="" width="36" height="36">
     <p><strong>Leila</strong><span id="fab-text">Oi! Ainda dá tempo para o Natal 🎄 Você reserva sua data com só R$ 100 de sinal.</span></p>
   </div>
@@ -469,10 +470,10 @@
 
 <!-- Lightbox -->
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
-  <button class="lightbox__close" aria-label="Fechar">×</button>
-  <button class="lightbox__nav lightbox__prev" aria-label="Anterior">‹</button>
+  <button class="lightbox__close" aria-label="Fechar foto">×</button>
+  <button class="lightbox__nav lightbox__prev" aria-label="Foto anterior">‹</button>
   <img alt="">
-  <button class="lightbox__nav lightbox__next" aria-label="Próxima">›</button>
+  <button class="lightbox__nav lightbox__next" aria-label="Próxima foto">›</button>
   <div class="lightbox__cta"><a href="#" class="btn btn--gold js-wa" data-origem="galeria"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Quero fotos assim</a></div>
 </div>
 

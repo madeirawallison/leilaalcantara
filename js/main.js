@@ -139,7 +139,13 @@
   });
   var vl = $("#valores-lead");
   if (vl && E.duracao) vl.textContent = "Em média " + E.duracao.replace("min", "minutos") + " de ensaio guiado no cenário de Natal, com as fotos editadas entregues antes da ceia.";
-  if (menorPreco) {
+  // Topo: com promoção ativa, o preço vai junto do sinal (e o selo "A partir de" sai para não repetir)
+  var pPromo = pacotes.filter(temPromo)[0];
+  var heroSinal = $(".hero__sinal");
+  if (pPromo && heroSinal) {
+    heroSinal.innerHTML = '🎁 <span class="hero__de">' + money(pPromo.preco) + "</span> <strong>" + pPromo.fotos + " fotos por " + money(precoAtual(pPromo)) + "</strong> em condição de fim de temporada." +
+      (E.sinal ? "<br>Reserve sua data com só <strong>" + money(E.sinal) + " de sinal</strong>." : "");
+  } else if (menorPreco) {
     var chips = $(".hero__chips");
     var c = document.createElement("span");
     c.className = "chip chip--glass";

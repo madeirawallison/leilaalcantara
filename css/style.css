@@ -489,3 +489,4 @@ button{font:inherit;cursor:pointer}
 .skip:focus{top:12px}
 /* Topo mais enxuto no celular: os benefícios logo abaixo já explicam o cenário e a entrega */
 @media (max-width:640px){ .hero__lead{display:none} .hero__sinal{margin-bottom:22px} }
+.hero__de{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;opacity:.8}

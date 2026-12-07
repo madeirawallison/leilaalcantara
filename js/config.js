@@ -47,7 +47,8 @@ window.SITE_CONFIG = {
       ate: "2026-12-13",
       preco: null,
       chamada: "Agende até 13/12 e receba as fotos editadas antes do dia 24.",
-      contagem: "Para receber antes do Natal, agende em até",
+      resumo: "Fotos editadas entregues antes do dia 24.", // texto do card (a data já aparece em cima)
+      contagem: "A agenda com entrega antes do Natal fecha em",
       topo: "Para receber as fotos antes do Natal, agende em até"
     },
     {

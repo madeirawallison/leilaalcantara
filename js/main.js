@@ -102,7 +102,7 @@
         : "";
       return '<article class="lote ' + estado + ' reveal"><span class="lote__tag">' + tag + "</span>" +
         "<h4>" + l.nome + '</h4><p class="lote__date">' + data + "</p>" + preco +
-        '<p class="lote__pitch">' + l.chamada + "</p></article>";
+        '<p class="lote__pitch">' + (l.resumo || l.chamada) + "</p></article>";
     }).join("");
   }
 

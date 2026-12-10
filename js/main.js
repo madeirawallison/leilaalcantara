@@ -1,11 +1,25 @@
 /* Leila Alcântara Fotografia — interações do site */
 (function () {
   "use strict";
+  document.documentElement.classList.add("js");
   var C = window.SITE_CONFIG || {};
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
   var DIAS = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
   var pad = function (n) { return String(n).padStart(2, "0"); };
+  var DIAS_LONGOS = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
+  var MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  var reduzMov = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var suave = reduzMov ? "auto" : "smooth";
+  // Emoji decorativo: o leitor de tela não lê
+  function emo(e) { return '<span aria-hidden="true">' + e + "</span>"; }
+  // Aviso para leitor de tela em links que abrem nova aba
+  var NOVA_ABA = " (abre em nova aba)";
+  function avisoNovaAba(a) {
+    var lbl = a.getAttribute("aria-label");
+    if (lbl) { if (lbl.indexOf(NOVA_ABA) < 0) a.setAttribute("aria-label", lbl + NOVA_ABA); return; }
+    if (!a.querySelector(".sr-only")) a.insertAdjacentHTML("beforeend", '<span class="sr-only">' + NOVA_ABA + "</span>");
+  }
 
   function store(key, val) {
     try {
@@ -50,12 +64,12 @@
   }
   var igUrl = "https://www.instagram.com/" + C.instagram + "/";
 
-  $$(".js-ig").forEach(function (a) { a.href = igUrl; a.target = "_blank"; a.rel = "noopener"; });
+  $$(".js-ig").forEach(function (a) { a.href = igUrl; a.target = "_blank"; a.rel = "noopener"; avisoNovaAba(a); });
   $$(".js-wa").forEach(function (a) {
     var msg = a.getAttribute("data-msg") || baseMsg;
     if (a.hasAttribute("data-msg") && origem === "anuncio") msg += " (vi o anúncio)";
     a.href = waUrl(msg);
-    if (!inApp) { a.target = "_blank"; a.rel = "noopener"; }
+    if (!inApp) { a.target = "_blank"; a.rel = "noopener"; avisoNovaAba(a); }
     a.addEventListener("click", function () {
       track("Contact", { content_name: a.getAttribute("data-origem") || "whatsapp" });
     });
@@ -121,7 +135,7 @@
       return '<article class="pacote' + (p.destaque ? " is-featured" : "") + (promo ? " is-promo" : "") + '">' +
         (p.destaque ? '<span class="pacote__tag">' + p.destaque + "</span>" : "") +
         (promo ? '<span class="pacote__selo" aria-hidden="true"><small>Fim da<br>temporada</small><b>' + (p.promo.selo || "Condição exclusiva") + "</b></span>" : "") +
-        '<p class="pacote__fotos"><b>' + p.fotos + "</b> fotos editadas</p>" +
+        '<h3 class="pacote__fotos"><b>' + p.fotos + "</b> fotos editadas</h3>" +
         (promo
           ? '<p class="pacote__de">de <s>' + money(p.preco) + '</s></p><p class="pacote__price pacote__price--promo"><span class="pacote__por">por</span> ' + money(precoAtual(p)) + "</p>" +
             (p.promo.texto ? '<p class="pacote__promo">' + p.promo.texto + "</p>" : "")
@@ -130,9 +144,9 @@
         '<p class="pacote__note">' + (E.duracao ? E.duracao + " de ensaio (tempo médio)" : "Ensaio guiado") + "</p>" +
         '<a href="' + waUrl(promo
           ? baseMsg + "\n\n🎁 Quero a condição exclusiva de encerramento da temporada: " + p.fotos + " fotos editadas por " + money(precoAtual(p)) + ". Pode me explicar os detalhes?"
-          : baseMsg + "\n\n📸 Pacote: " + p.fotos + " fotos editadas (" + money(p.preco) + ")") + '"' + (inApp ? "" : ' target="_blank" rel="noopener"') + ' class="btn ' + (p.destaque || promo ? "btn--red" : "btn--gold") + ' btn--block js-pacote" data-fotos="' + p.fotos + '">' + (promo ? "Quero essa condição" : "Reservar este pacote") + "</a>" +
+          : baseMsg + "\n\n📸 Pacote: " + p.fotos + " fotos editadas (" + money(p.preco) + ")") + '"' + (inApp ? "" : ' target="_blank" rel="noopener"') + ' class="btn btn--red btn--block js-pacote" data-fotos="' + p.fotos + '">' + (promo ? "Quero essa condição" : "Reservar este pacote") + (inApp ? "" : '<span class="sr-only">' + NOVA_ABA + "</span>") + "</a>" +
         "</article>";
-    }).join("") : '<p class="center"><a href="' + waUrl(baseMsg) + '" target="_blank" rel="noopener" class="btn btn--gold">Consultar valores no WhatsApp</a></p>';
+    }).join("") : '<p class="center"><a href="' + waUrl(baseMsg) + '" target="_blank" rel="noopener" class="btn btn--red">Consultar valores no WhatsApp<span class="sr-only">' + NOVA_ABA + "</span></a></p>";
   }
   $$(".js-pacote").forEach(function (a) {
     a.addEventListener("click", function () { track("Contact", { content_name: "pacote-" + a.getAttribute("data-fotos") }); });
@@ -143,13 +157,13 @@
   var pPromo = pacotes.filter(temPromo)[0];
   var heroSinal = $(".hero__sinal");
   if (pPromo && heroSinal) {
-    heroSinal.innerHTML = '🎁 <span class="hero__de">' + money(pPromo.preco) + "</span> <strong>" + pPromo.fotos + " fotos por " + money(precoAtual(pPromo)) + "</strong> em condição de fim de temporada." +
+    heroSinal.innerHTML = emo("🎁") + ' <span class="hero__de">' + money(pPromo.preco) + "</span> <strong>" + pPromo.fotos + " fotos por " + money(precoAtual(pPromo)) + "</strong> em condição de fim de temporada." +
       (E.sinal ? "<br>Reserve sua data com só <strong>" + money(E.sinal) + " de sinal</strong>." : "");
   } else if (menorPreco) {
     var chips = $(".hero__chips");
     var c = document.createElement("span");
     c.className = "chip chip--glass";
-    c.textContent = "💛 A partir de " + money(menorPreco);
+    c.innerHTML = emo("💛") + " A partir de " + money(menorPreco);
     chips.insertBefore(c, chips.children[1]);
   }
 
@@ -173,7 +187,7 @@
   if (E.vagasRestantes) {
     chipVagas.hidden = false;
     chipVagas.classList.add("chip--hot");
-    chipVagas.textContent = "🔥 Restam " + E.vagasRestantes + " horários";
+    chipVagas.innerHTML = emo("🔥") + " Restam " + E.vagasRestantes + " horários";
   }
   var fp = $("#faq-preco");
   if (fp && pacotes.length) {
@@ -185,12 +199,12 @@
 
   var cdLabel = $("#countdown-label");
   if (atual) {
-    chipLote.textContent = "🎄 " + (atual.id === "expresso" ? "Encaixe expresso até " : "Entrega antes do Natal: agende até ") + fmtDM(atual.ate);
+    chipLote.innerHTML = emo("🎄") + " " + (atual.id === "expresso" ? "Encaixe expresso até " : "Entrega antes do Natal: agende até ") + fmtDM(atual.ate);
     cdLabel.textContent = atual.contagem || "Termina em";
-    var alertEl = $("#booking-alert span");
+    var alertEl = $("#booking-alert span:not([aria-hidden])");
     if (alertEl) alertEl.textContent = atual.chamada + (E.vagasRestantes ? " Restam " + E.vagasRestantes + " horários." : "");
   } else {
-    chipLote.textContent = "🎄 Agenda de Natal 2026 encerrada";
+    chipLote.innerHTML = emo("🎄") + " Agenda de Natal 2026 encerrada";
     $("#countdown").hidden = true;
     topText.textContent = "Agenda de Natal encerrada · entre na lista de espera para o ensaio de família em janeiro";
     var fs = $("#final-sub");
@@ -223,7 +237,8 @@
       var l = loteDoDia(new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12));
       var mark = d.getTime() === hoje.getTime() ? "hoje" : (l && l.id === "expresso" ? "expresso" : "");
       var label = DIAS[d.getDay()] + ", " + pad(d.getDate()) + "/" + pad(d.getMonth() + 1);
-      html += '<button type="button" class="date" role="radio" aria-checked="false" data-v="' + label + '">' +
+      var nomeData = DIAS_LONGOS[d.getDay()] + ", " + d.getDate() + " de " + MESES[d.getMonth()] + (mark === "hoje" ? ", hoje" : (mark === "expresso" ? ", encaixe expresso" : ""));
+      html += '<button type="button" class="date" role="radio" aria-checked="false" aria-label="' + nomeData + '" data-v="' + label + '">' +
         "<small>" + DIAS[d.getDay()] + "</small><b>" + pad(d.getDate()) + "</b><i>" + (mark || "&nbsp;") + "</i></button>";
     }
     datesEl.innerHTML = html || '<p class="form__note">Agenda de Natal encerrada. Me chame para a lista de janeiro.</p>';
@@ -232,14 +247,42 @@
       return '<button type="button" class="pill" role="radio" aria-checked="false" data-v="' + p + '">' + p + "</button>";
     }).join("");
 
+    // Grupo de rádio acessível: só a opção marcada (ou a primeira) entra no Tab; setas trocam a escolha
+    var erro = $("#erro-data"), erroTxt = erro ? erro.textContent : "";
+    function esconderErro() { if (erro) erro.hidden = true; }
+    function roving(container) {
+      var itens = $$("[data-v]", container);
+      if (container.getAttribute("aria-disabled") === "true") { itens.forEach(function (x) { x.tabIndex = -1; }); return; }
+      var marcado = itens.filter(function (x) { return x.getAttribute("aria-checked") === "true"; })[0] || itens[0];
+      itens.forEach(function (x) { x.tabIndex = x === marcado ? 0 : -1; });
+    }
     function radio(container, key) {
+      function marcar(b, foco) {
+        $$("[data-v]", container).forEach(function (x) { x.setAttribute("aria-checked", "false"); x.tabIndex = -1; });
+        b.setAttribute("aria-checked", "true");
+        b.tabIndex = 0;
+        if (foco) b.focus();
+        state[key] = b.getAttribute("data-v");
+        if (key === "data") esconderErro();
+        render();
+      }
       container.addEventListener("click", function (e) {
         var b = e.target.closest("[data-v]"); if (!b) return;
-        $$("[data-v]", container).forEach(function (x) { x.setAttribute("aria-checked", "false"); });
-        b.setAttribute("aria-checked", "true");
-        state[key] = b.getAttribute("data-v");
-        render();
+        marcar(b, false);
       });
+      container.addEventListener("keydown", function (e) {
+        var itens = $$("[data-v]", container), i = itens.indexOf(document.activeElement);
+        if (i < 0) return;
+        var passo = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        var alvo = null;
+        if (passo) alvo = itens[(i + passo + itens.length) % itens.length];
+        else if (e.key === "Home") alvo = itens[0];
+        else if (e.key === "End") alvo = itens[itens.length - 1];
+        if (!alvo) return;
+        e.preventDefault();
+        marcar(alvo, true);
+      });
+      roving(container);
     }
     var pkgEl = $("#pacote-escolha");
     pkgEl.innerHTML = pacotes.map(function (p) {
@@ -261,6 +304,9 @@
 
     flex.addEventListener("change", function () {
       datesEl.classList.toggle("is-disabled", flex.checked);
+      datesEl.setAttribute("aria-disabled", String(flex.checked));
+      roving(datesEl);
+      if (flex.checked) esconderErro();
       render();
     });
 
@@ -302,8 +348,16 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!state.data && !flex.checked) {
+        // Erro em texto (anunciado pelo leitor de tela) e foco no grupo de datas
+        if (erro) {
+          erro.textContent = "";
+          erro.hidden = false;
+          setTimeout(function () { erro.textContent = erroTxt; }, 60);
+        }
         datesEl.classList.remove("shake"); void datesEl.offsetWidth; datesEl.classList.add("shake");
-        datesEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        var alvo = $('[data-v][tabindex="0"]', datesEl) || $("[data-v]", datesEl);
+        if (alvo) alvo.focus({ preventScroll: true });
+        datesEl.scrollIntoView({ behavior: suave, block: "center" });
         return;
       }
       track("Lead", { content_name: "agendamento-site" });
@@ -313,25 +367,51 @@
 
   // ---------- Header, menu, barra mobile ----------
   var header = $("#header"), burger = $("#burger"), nav = $("#nav"), mbar = $("#mbar"), hero = $(".hero");
+  // A barra do celular some enquanto o formulário está na tela (não duplica o botão de envio)
+  function formNaTela() {
+    if (!form) return false;
+    var r = form.getBoundingClientRect();
+    return r.top < window.innerHeight && r.bottom > 0;
+  }
   function onScroll() {
     var y = window.scrollY;
     header.classList.toggle("is-solid", y > 40);
-    if (mbar) mbar.classList.toggle("is-on", y > (hero ? hero.offsetHeight * 0.6 : 400));
+    if (mbar) {
+      var on = y > (hero ? hero.offsetHeight * 0.6 : 400) && !formNaTela() && !nav.classList.contains("is-open");
+      mbar.classList.toggle("is-on", on);
+      mbar.inert = !on;
+    }
   }
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
   window.addEventListener("load", onScroll);
   onScroll();
+
+  // Menu do celular: foco vai para dentro, o resto da página fica inerte e tocar fora fecha
+  var veu = document.createElement("div");
+  veu.className = "nav-veu"; veu.hidden = true;
+  document.body.appendChild(veu);
+  var foraDoMenu = [$("main"), $(".footer"), $("#topbar"), $(".fab")];
   function setMenu(open) {
     nav.classList.toggle("is-open", open); burger.classList.toggle("is-open", open);
     burger.setAttribute("aria-expanded", String(open));
     burger.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    veu.hidden = !open;
+    foraDoMenu.forEach(function (el) { if (el) el.inert = open; });
+    onScroll();
+    if (open) { var primeiro = $("a", nav); if (primeiro) primeiro.focus(); }
   }
-  function closeMenu() { setMenu(false); }
+  function closeMenu() { if (nav.classList.contains("is-open")) setMenu(false); }
   burger.addEventListener("click", function () { setMenu(!nav.classList.contains("is-open")); });
+  veu.addEventListener("click", function () { closeMenu(); burger.focus(); });
   $$("a", nav).forEach(function (a) { a.addEventListener("click", closeMenu); });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && nav.classList.contains("is-open")) { closeMenu(); burger.focus(); }
   });
+  // Se a tela passar para o layout de desktop com o menu aberto, fecha (e devolve a página)
+  var desktop = window.matchMedia("(min-width:901px)");
+  function aoMudarLayout(e) { if (e.matches) closeMenu(); }
+  if (desktop.addEventListener) desktop.addEventListener("change", aoMudarLayout); else if (desktop.addListener) desktop.addListener(aoMudarLayout);
 
   // ---------- Depoimentos ----------
   var reviews = $("#reviews");
@@ -339,7 +419,7 @@
     b.addEventListener("click", function () {
       var card = $(".review", reviews);
       var gap = parseFloat(getComputedStyle(reviews).columnGap) || 0;
-      reviews.scrollBy({ left: Number(b.getAttribute("data-dir")) * (card.offsetWidth + gap), behavior: "smooth" });
+      reviews.scrollBy({ left: Number(b.getAttribute("data-dir")) * (card.offsetWidth + gap), behavior: suave });
     });
   });
 
@@ -387,14 +467,26 @@
   });
 
   // ---------- Balão do WhatsApp ----------
+  // Para não cobrir conteúdo: só aparece em tela larga, enquanto a pessoa ainda está no topo (sobre a foto),
+  // fecha sozinho depois de 8 s ou ao rolar a página e não volta na mesma visita.
   var bubble = $("#fab-bubble");
+  function fecharBalao() { bubble.hidden = true; store("la_bubble", "1"); }
+  function noTopo() { return window.scrollY < (hero ? hero.offsetHeight * 0.4 : 300); }
   if (!store("la_bubble")) {
     setTimeout(function () {
-      if (atual && atual.id === "expresso") $("#fab-text").textContent = "Oi! Ainda tenho encaixe expresso antes da ceia 🎄 Quer ver?";
+      if (!desktop.matches || !noTopo() || !lb.hidden || nav.classList.contains("is-open")) return;
+      if (atual && atual.id === "expresso") $("#fab-text").innerHTML = "Oi! Ainda tenho encaixe expresso antes da ceia " + emo("🎄") + " Quer ver?";
       bubble.hidden = false;
+      store("la_bubble", "1");
+      setTimeout(fecharBalao, 8000);
+      window.addEventListener("scroll", function aoRolar() {
+        if (noTopo()) return;
+        fecharBalao();
+        window.removeEventListener("scroll", aoRolar);
+      }, { passive: true });
     }, 7000);
   }
-  $("#fab-close").addEventListener("click", function () { bubble.hidden = true; store("la_bubble", "1"); });
+  $("#fab-close").addEventListener("click", fecharBalao);
 
   // ---------- Animações de entrada e contadores ----------
   var revealSel = ".section__head, .perk, .g, .step, .review, .booking__intro, .card, .about__media, .about__text, .service, .faq details, .countdown, .final__inner";

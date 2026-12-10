@@ -45,15 +45,15 @@
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1809260193669437&ev=PageView&noscript=1"></noscript>
 
 <!-- Barra de urgência (preenchida pelo JS conforme o prazo atual) -->
-<div class="topbar" id="topbar">
+<aside class="topbar" id="topbar" aria-label="Prazo do Ensaio de Natal">
   <span class="topbar__dot" aria-hidden="true"></span>
   <span id="topbar-text">Ensaio de Natal 2026 · agenda aberta</span>
-  <a href="#" class="topbar__link js-wa" data-origem="topbar">Reservar minha data com R$ 100 →</a>
-</div>
+  <a href="https://wa.me/5531987371019" class="topbar__link js-wa" data-origem="topbar">Reservar minha data com R$ 100 →</a>
+</aside>
 
 <header class="header" id="header">
   <div class="container header__inner">
-    <a href="#inicio" class="brand" aria-label="Leila Alcântara Fotografia — início">
+    <a href="#inicio" class="brand" aria-label="Leila Alcântara Fotografia, início">
       <span class="brand__script">Leila Alcântara</span>
       <span class="brand__sub">Fotografia</span>
     </a>
@@ -65,7 +65,7 @@
       <a href="#outros-ensaios">Outros ensaios</a>
       <a href="#duvidas">Dúvidas</a>
       <a href="#local">Onde fica</a>
-      <a href="#agendar" class="btn btn--gold btn--sm nav__cta">Agendar</a>
+      <a href="#agendar" class="btn btn--red btn--sm nav__cta">Agendar</a>
     </nav>
     <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
   </div>
@@ -81,16 +81,16 @@
   <div class="container hero__content">
     <p class="eyebrow eyebrow--light"><span class="line"></span>Ensaio de Natal 2026 · Pampulha, BH</p>
     <h1 class="hero__title">Eles não vão ter esse tamanho <em>no próximo Natal.</em></h1>
-    <p class="hero__sinal">🎄 Reserve sua data com apenas <strong>R$ 100 de sinal</strong>. O restante no dia do ensaio.</p>
+    <p class="hero__sinal"><span aria-hidden="true">🎄</span> Reserve sua data com apenas <strong>R$ 100 de sinal</strong>. O restante no dia do ensaio.</p>
     <p class="hero__lead">Cenário exclusivo montado só para isso, eu guio cada pose (inclusive das crianças que não param quietas) e as fotos chegam <strong>antes da ceia</strong>.</p>
     <div class="hero__ctas">
-      <a href="#" class="btn btn--red btn--lg js-wa" data-origem="hero-reservar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Reservar minha data com R$ 100</a>
+      <a href="https://wa.me/5531987371019" class="btn btn--red btn--lg js-wa" data-origem="hero-reservar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Reservar minha data com R$ 100</a>
       <a href="#agendar" class="btn btn--ghost btn--lg">Ver datas disponíveis</a>
     </div>
     <div class="hero__chips">
-      <span class="chip chip--glass" id="chip-lote">🎄 Entrega antes do Natal: agende até 13/12</span>
+      <span class="chip chip--glass" id="chip-lote"><span aria-hidden="true">🎄</span> Entrega antes do Natal: agende até 13/12</span>
       <span class="chip chip--glass" id="chip-vagas" hidden></span>
-      <span class="chip chip--glass">⭐ +2.500 seguidores no Instagram</span>
+      <span class="chip chip--glass"><span aria-hidden="true">⭐</span> +2.500 seguidores no Instagram</span>
     </div>
   </div>
   <a href="#cenario" class="hero__scroll" aria-label="Rolar para baixo"><span></span></a>
@@ -128,7 +128,7 @@
     </div>
 
     <div class="center mt">
-      <a href="#" class="btn btn--outline js-ig">
+      <a href="https://www.instagram.com/leilaalcantarafotografia/" class="btn btn--outline js-ig">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg> Ver mais no Instagram
       </a>
     </div>
@@ -138,7 +138,7 @@
 <!-- ================= LOTES / VALORES ================= -->
 <section class="section section--green" id="valores">
   <div class="container">
-    <div class="section__head section__head--light">
+    <div class="section__head section__head--light section__head--center">
       <p class="eyebrow eyebrow--light"><span class="line"></span>Valores</p>
       <h2 class="title">Escolha o seu <em>pacote.</em></h2>
       <p class="lead" id="valores-lead">Ensaio guiado no cenário de Natal, com as fotos editadas entregues antes da ceia.</p>
@@ -147,8 +147,8 @@
     <div class="pacotes" id="pacotes"><!-- gerado pelo JS --></div>
 
     <div class="sinal-box">
-      <p class="sinal-box__title">🪙 Sinal de R$ 100 para garantir sua data. O restante é pago no dia do ensaio.</p>
-      <p class="sinal-box__note">💳 No cartão de crédito há acréscimo da taxa da operadora.</p>
+      <p class="sinal-box__title"><span aria-hidden="true">🪙</span> Sinal de R$ 100 para garantir sua data. O restante é pago no dia do ensaio.</p>
+      <p class="sinal-box__note"><span aria-hidden="true">💳</span> No cartão de crédito há acréscimo da taxa da operadora.</p>
     </div>
 
     <ul class="inclui" id="inclui"><!-- gerado pelo JS --></ul>
@@ -163,14 +163,14 @@
         <div><b id="cd-m">00</b><span>min</span></div>
         <div><b id="cd-s">00</b><span>seg</span></div>
       </div>
-      <p class="countdown__note">⚠️ As vagas são limitadas e o horário só fica reservado com o sinal.</p>
+      <p class="countdown__note"><span aria-hidden="true">⚠️</span> As vagas são limitadas e o horário só fica reservado com o sinal.</p>
     </div>
 
       <div class="lotes" id="lotes"><!-- gerado pelo JS --></div>
     </div>
 
     <div class="center mt">
-      <a href="#" class="btn btn--gold btn--lg js-wa" data-origem="valores-reservar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Reservar minha data com R$ 100</a>
+      <a href="https://wa.me/5531987371019" class="btn btn--red btn--lg js-wa" data-origem="valores-reservar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Reservar minha data com R$ 100</a>
     </div>
   </div>
 </section>
@@ -253,15 +253,16 @@
       <p class="eyebrow"><span class="line"></span>Agendamento</p>
       <h2 class="title">Monte seu pedido <em>em 30 segundos.</em></h2>
       <p class="lead">Escolha o dia e o período que preferem. Eu confirmo a disponibilidade pelo WhatsApp e já te passo os detalhes.</p>
-      <div class="booking__alert" id="booking-alert">⏳ <span>Para receber antes do dia 24, quanto antes agendar, melhor.</span></div>
+      <div class="booking__alert" id="booking-alert"><span aria-hidden="true">⏳</span> <span>Para receber antes do dia 24, quanto antes agendar, melhor.</span></div>
       <img class="booking__photo" src="img/natal/pai-filha-bola.jpg" width="900" height="1350" style="object-position:center 28%" alt="" loading="lazy">
     </div>
 
     <form class="card form" id="booking-form" novalidate>
       <fieldset>
         <legend><span class="num">1</span> Qual dia vocês preferem?</legend>
-        <div class="dates" id="dates" role="radiogroup" aria-label="Datas disponíveis"></div>
+        <div class="dates" id="dates" role="radiogroup" aria-label="Datas disponíveis" aria-describedby="erro-data"></div>
         <label class="check"><input type="checkbox" id="flex-date"> Tenho flexibilidade de data</label>
+        <p class="form__erro" id="erro-data" role="alert" aria-live="assertive" hidden>Escolha um dia ou marque "Tenho flexibilidade de data".</p>
       </fieldset>
 
       <fieldset>
@@ -272,13 +273,13 @@
       <fieldset>
         <legend><span class="num">3</span> Quem vai participar?</legend>
         <div class="pills pills--multi" id="quem" role="group" aria-label="Quem vai participar">
-          <button type="button" class="pill" aria-pressed="false" data-v="Casal">💑 Casal</button>
-          <button type="button" class="pill" aria-pressed="false" data-v="Família com crianças">👨‍👩‍👧 Família com crianças</button>
-          <button type="button" class="pill" aria-pressed="false" data-v="Só as crianças">🧒 Só as crianças</button>
-          <button type="button" class="pill" aria-pressed="false" data-v="Bebê">👶 Bebê</button>
-          <button type="button" class="pill" aria-pressed="false" data-v="Gestante">🤰 Gestante</button>
-          <button type="button" class="pill" aria-pressed="false" data-v="Avós">👵 Avós</button>
-          <button type="button" class="pill" aria-pressed="false" data-v="Pet">🐶 Pet</button>
+          <button type="button" class="pill" aria-pressed="false" data-v="Casal"><span aria-hidden="true">💑</span> Casal</button>
+          <button type="button" class="pill" aria-pressed="false" data-v="Família com crianças"><span aria-hidden="true">👨‍👩‍👧</span> Família com crianças</button>
+          <button type="button" class="pill" aria-pressed="false" data-v="Só as crianças"><span aria-hidden="true">🧒</span> Só as crianças</button>
+          <button type="button" class="pill" aria-pressed="false" data-v="Bebê"><span aria-hidden="true">👶</span> Bebê</button>
+          <button type="button" class="pill" aria-pressed="false" data-v="Gestante"><span aria-hidden="true">🤰</span> Gestante</button>
+          <button type="button" class="pill" aria-pressed="false" data-v="Avós"><span aria-hidden="true">👵</span> Avós</button>
+          <button type="button" class="pill" aria-pressed="false" data-v="Pet"><span aria-hidden="true">🐶</span> Pet</button>
         </div>
         <div class="row">
           <div class="field"><label for="pessoas">Quantas pessoas?</label>
@@ -303,7 +304,7 @@
         <p class="preview__msg" id="preview-msg"></p>
       </div>
 
-      <button type="submit" class="btn btn--wa btn--lg btn--block">
+      <button type="submit" class="btn btn--red btn--lg btn--block">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Reservar minha data com R$ 100
       </button>
       <p class="form__note">A Leila confirma o horário pelo WhatsApp e te passa o Pix do sinal.</p>
@@ -333,8 +334,8 @@
         <div><b>BH</b><span>Região da Pampulha</span></div>
       </div>
       <div class="about__ctas">
-        <a href="#" class="btn btn--outline js-ig"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg> Seguir no Instagram</a>
-        <a href="#" class="btn btn--red js-wa" data-origem="sobre"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Conversar comigo</a>
+        <a href="https://www.instagram.com/leilaalcantarafotografia/" class="btn btn--outline js-ig"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg> Seguir no Instagram</a>
+        <a href="https://wa.me/5531987371019" class="btn btn--red js-wa" data-origem="sobre"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Conversar comigo</a>
       </div>
     </div>
   </div>
@@ -349,27 +350,27 @@
       <p class="lead">Família, gestante, bebês, festas, batizados e eventos. Toque no que você procura e me chame.</p>
     </div>
     <div class="services">
-      <a href="#" class="service js-wa" data-msg="Oi Leila! Vim pelo seu site e quero saber sobre ensaio de família." data-origem="servico-familia">
+      <a href="https://wa.me/5531987371019" class="service js-wa" data-msg="Oi Leila! Vim pelo seu site e quero saber sobre ensaio de família." data-origem="servico-familia">
         <img src="img/ensaios/familia.jpg" srcset="img/ensaios/familia-800.jpg 800w, img/ensaios/familia.jpg 1600w" sizes="(max-width:900px) 50vw, 33vw" width="1600" height="1067" alt="Ensaio de família ao ar livre, mãe brincando com a filha" loading="lazy" style="object-position:72% center">
         <span class="service__body"><strong>Família</strong><small>Ensaios externos, cheios de brincadeira</small><em>Pedir orçamento →</em></span>
       </a>
-      <a href="#" class="service js-wa" data-msg="Oi Leila! Vim pelo seu site e quero saber sobre ensaio de gestante." data-origem="servico-gestante">
+      <a href="https://wa.me/5531987371019" class="service js-wa" data-msg="Oi Leila! Vim pelo seu site e quero saber sobre ensaio de gestante." data-origem="servico-gestante">
         <img src="img/ensaios/gestante.jpg" width="800" height="1200" alt="Ensaio de gestante no jardim" loading="lazy" style="object-position:center 30%">
         <span class="service__body"><strong>Gestante</strong><small>A espera mais bonita da vida</small><em>Pedir orçamento →</em></span>
       </a>
-      <a href="#" class="service js-wa" data-msg="Oi Leila! Vim pelo seu site e quero saber sobre ensaio de bebê / smash the cake." data-origem="servico-bebe">
+      <a href="https://wa.me/5531987371019" class="service js-wa" data-msg="Oi Leila! Vim pelo seu site e quero saber sobre ensaio de bebê / smash the cake." data-origem="servico-bebe">
         <img src="img/ensaios/bebe.jpg" srcset="img/ensaios/bebe-800.jpg 800w, img/ensaios/bebe.jpg 1600w" sizes="(max-width:900px) 50vw, 33vw" width="1600" height="1067" alt="Mãe com bebê sorrindo em ensaio externo" loading="lazy" style="object-position:58% center">
         <span class="service__body"><strong>Bebês e smash</strong><small>Mesversário e smash the cake</small><em>Pedir orçamento →</em></span>
       </a>
-      <a href="#" class="service js-wa" data-msg="Oi Leila! Vim pelo seu site e quero saber sobre cobertura de festa infantil." data-origem="servico-festa">
+      <a href="https://wa.me/5531987371019" class="service js-wa" data-msg="Oi Leila! Vim pelo seu site e quero saber sobre cobertura de festa infantil." data-origem="servico-festa">
         <img src="img/ensaios/festa-infantil.jpg" srcset="img/ensaios/festa-infantil-800.jpg 800w, img/ensaios/festa-infantil.jpg 1600w" sizes="(max-width:900px) 50vw, 33vw" width="1600" height="1067" alt="Família comemorando festa infantil com tema astronauta" loading="lazy" style="object-position:48% center">
         <span class="service__body"><strong>Festas infantis</strong><small>Cobertura completa do grande dia</small><em>Pedir orçamento →</em></span>
       </a>
-      <a href="#" class="service js-wa" data-msg="Oi Leila! Vim pelo seu site e quero saber sobre cobertura de batizado." data-origem="servico-batizado">
+      <a href="https://wa.me/5531987371019" class="service js-wa" data-msg="Oi Leila! Vim pelo seu site e quero saber sobre cobertura de batizado." data-origem="servico-batizado">
         <img src="img/ensaios/batismo.jpg" srcset="img/ensaios/batismo-800.jpg 800w, img/ensaios/batismo.jpg 1600w" sizes="(max-width:900px) 50vw, 33vw" width="1600" height="1067" alt="Batizado de bebê na igreja" loading="lazy" style="object-position:45% center">
         <span class="service__body"><strong>Batizados</strong><small>Cada detalhe da cerimônia</small><em>Pedir orçamento →</em></span>
       </a>
-      <a href="#" class="service js-wa" data-msg="Oi Leila! Vim pelo seu site e quero saber sobre cobertura de aniversário / evento." data-origem="servico-aniversario">
+      <a href="https://wa.me/5531987371019" class="service js-wa" data-msg="Oi Leila! Vim pelo seu site e quero saber sobre cobertura de aniversário / evento." data-origem="servico-aniversario">
         <img src="img/ensaios/aniversario.jpg" srcset="img/ensaios/aniversario-800.jpg 800w, img/ensaios/aniversario.jpg 1600w" sizes="(max-width:900px) 50vw, 33vw" width="1600" height="1067" alt="Mesa decorada de aniversário de 30 anos" loading="lazy" style="object-position:52% center">
         <span class="service__body"><strong>Aniversários e eventos</strong><small>Da decoração ao parabéns</small><em>Pedir orçamento →</em></span>
       </a>
@@ -409,8 +410,8 @@
       </address>
       <p class="local__note">O cenário de Natal fica montado no estúdio. É só chegar no horário combinado com as roupas escolhidas.</p>
       <div class="local__btns">
-        <a class="btn btn--red" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+General+Clark%2C+35+-+S%C3%A3o+Salvador%2C+Belo+Horizonte+-+MG" target="_blank" rel="noopener">📍 Como chegar</a>
-        <a class="btn btn--outline" href="https://waze.com/ul?q=Rua%20General%20Clark%2C%2035%2C%20S%C3%A3o%20Salvador%2C%20Belo%20Horizonte&amp;navigate=yes" target="_blank" rel="noopener">Abrir no Waze</a>
+        <a class="btn btn--red" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+General+Clark%2C+35+-+S%C3%A3o+Salvador%2C+Belo+Horizonte+-+MG" target="_blank" rel="noopener"><span aria-hidden="true">📍</span> Como chegar<span class="sr-only"> (abre em nova aba)</span></a>
+        <a class="btn btn--outline" href="https://waze.com/ul?q=Rua%20General%20Clark%2C%2035%2C%20S%C3%A3o%20Salvador%2C%20Belo%20Horizonte&amp;navigate=yes" target="_blank" rel="noopener">Abrir no Waze<span class="sr-only"> (abre em nova aba)</span></a>
       </div>
     </div>
     <div class="local__map">
@@ -426,7 +427,7 @@
     <h2 class="final__title">A próxima história que eu vou contar <em>pode ser a da sua família.</em></h2>
     <p class="final__sub" id="final-sub">Vagas limitadas. Garanta o seu horário antes que a agenda feche.</p>
     <div class="hero__ctas center">
-      <a href="#" class="btn btn--gold btn--lg js-wa" data-origem="final-reservar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Reservar minha data com R$ 100</a>
+      <a href="https://wa.me/5531987371019" class="btn btn--red btn--lg js-wa" data-origem="final-reservar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Reservar minha data com R$ 100</a>
       <a href="#agendar" class="btn btn--ghost btn--lg">Ver datas disponíveis</a>
     </div>
   </div>
@@ -441,32 +442,32 @@
       <p class="footer__muted">Fotografia de família e crianças · R. General Clark, 35, sala 201 · São Salvador (região da Pampulha) · Belo Horizonte / MG</p>
     </div>
     <div class="footer__links">
-      <a href="#" class="js-wa" data-origem="rodape"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> (31) 98737-1019</a>
-      <a href="#" class="js-ig"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg> @leilaalcantarafotografia</a>
+      <a href="https://wa.me/5531987371019" class="js-wa" data-origem="rodape"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> (31) 98737-1019</a>
+      <a href="https://www.instagram.com/leilaalcantarafotografia/" class="js-ig"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg> @leilaalcantarafotografia</a>
     </div>
   </div>
   <div class="container footer__bottom">
     <span>© <span id="year">2026</span> Leila Alcântara Fotografia</span>
-    <a href="https://www.instagram.com/twestrategiadigital/" target="_blank" rel="noopener">Layout e desenvolvimento por @twestrategiadigital</a>
+    <a href="https://www.instagram.com/twestrategiadigital/" target="_blank" rel="noopener">Layout e desenvolvimento por @twestrategiadigital<span class="sr-only"> (abre em nova aba)</span></a>
   </div>
 </footer>
 
 <!-- WhatsApp flutuante -->
-<div class="fab">
+<aside class="fab" aria-label="Atalho para o WhatsApp">
   <div class="fab__bubble" id="fab-bubble" hidden>
     <button class="fab__close" id="fab-close" aria-label="Fechar mensagem">×</button>
     <img src="img/leila/leila-avatar.jpg" alt="" width="36" height="36">
-    <p><strong>Leila</strong><span id="fab-text">Oi! Ainda dá tempo para o Natal 🎄 Você reserva sua data com só R$ 100 de sinal.</span></p>
+    <p><strong>Leila</strong><span id="fab-text">Oi! Ainda dá tempo para o Natal <span aria-hidden="true">🎄</span> Você reserva sua data com só R$ 100 de sinal.</span></p>
   </div>
-  <a href="#" class="fab__btn js-wa" data-origem="flutuante" aria-label="Falar com a Leila no WhatsApp">
+  <a href="https://wa.me/5531987371019" class="fab__btn js-wa" data-origem="flutuante" aria-label="Falar com a Leila no WhatsApp">
     <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
   </a>
-</div>
+</aside>
 
 <!-- Barra fixa no celular -->
-<div class="mbar" id="mbar">
-  <a href="#" class="btn btn--wa js-wa" data-origem="barra-mobile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Reservar minha data com R$ 100</a>
-</div>
+<aside class="mbar" id="mbar" aria-label="Atalho para reservar">
+  <a href="https://wa.me/5531987371019" class="btn btn--red js-wa" data-origem="barra-mobile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Reservar minha data com R$ 100</a>
+</aside>
 
 <!-- Lightbox -->
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
@@ -474,7 +475,7 @@
   <button class="lightbox__nav lightbox__prev" aria-label="Foto anterior">‹</button>
   <img alt="">
   <button class="lightbox__nav lightbox__next" aria-label="Próxima foto">›</button>
-  <div class="lightbox__cta"><a href="#" class="btn btn--gold js-wa" data-origem="galeria"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Quero fotos assim</a></div>
+  <div class="lightbox__cta"><a href="https://wa.me/5531987371019" class="btn btn--gold js-wa" data-origem="galeria"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Quero fotos assim</a></div>
 </div>
 
 <!-- Ícones -->
